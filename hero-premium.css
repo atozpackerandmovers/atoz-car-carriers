@@ -230,12 +230,13 @@
 .quote-phone-digit { transform-origin: 50% 50%; }
 @media (prefers-reduced-motion: no-preference) {
   .quote-phone-digit {
-    animation: quote-digit-pop 350ms ease-in-out calc(420ms + var(--digit) * 390ms) 1 both;
+    animation: quote-digit-pop 3.9s linear calc(420ms + var(--digit) * 390ms) infinite both;
   }
 }
 @keyframes quote-digit-pop {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.62); }
+  0% { transform: scale(1); animation-timing-function: ease-in-out; }
+  4.49% { transform: scale(1.62); animation-timing-function: ease-in-out; }
+  8.98%, 100% { transform: scale(1); }
 }
 @media (max-width: 340px) {
   .hero.hero-cinema.hero-quote-first { --carrier-banner-height: 112px; }
@@ -288,10 +289,18 @@
     background-size: 48% 100%, 100% 100%;
     background-repeat: no-repeat;
     background-position: -110% 50%, 0 50%;
-    animation: brand-gold-wave 1.2s ease-in-out .3s 2 both;
+    animation: brand-gold-wave 1.5s ease-in-out .3s infinite both;
   }
 }
 @keyframes brand-gold-wave {
   from { background-position: -110% 50%, 0 50%; }
-  to { background-position: 210% 50%, 0 50%; }
+  100% { background-position: 210% 50%, 0 50%; }
+}
+
+/* The existing accessible Play/Pause control pauses all homepage motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .quote-phone-digit,
+  .quote-landing .site-header .brand strong::after { animation-play-state: paused; }
+  body.quote-landing:has(.hero-quote-first.is-motion-running) .quote-phone-digit,
+  body.quote-landing:has(.hero-quote-first.is-motion-running) .site-header .brand strong::after { animation-play-state: running; }
 }
