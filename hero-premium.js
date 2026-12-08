@@ -9,6 +9,8 @@
   const poster = media.querySelector('.hero-cinema-poster');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
+  const compactScreen = window.matchMedia('(max-width: 767px)');
+  let pageReady = false;
   let userChoice = null;
   let inView = true;
   let playPending = false;
@@ -18,10 +20,13 @@
   let posterReady = false;
   const wantsMotion = () => userChoice === null ? !reducedMotion.matches : userChoice;
   const shouldMove = () => wantsMotion() && inView && !document.hidden;
-  const useVideo = () => posterReady && !videoUnavailable && !fallbackOnly && !(connection && connection.saveData);
+  const mobileCanAutoPlay = () => !compactScreen.matches || !connection || !["slow-2g", "2g", "3g"].includes(connection.effectiveType);
+  const useVideo = () => posterReady && !videoUnavailable && !fallbackOnly && !(connection && connection.saveData) && (userChoice === true || (pageReady && mobileCanAutoPlay()));
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
+  video.defaultPlaybackRate = 1.5;
+  video.playbackRate = 1.5;
   video.autoplay = false; // Set only after preferences and visibility are checked.
   button.hidden = false;
 
@@ -44,7 +49,7 @@
     video.autoplay = true;
     if (!video.getAttribute('src')) {
       video.preload = 'auto';
-      video.src = video.dataset.src;
+      video.src = compactScreen.matches ? video.dataset.mobileSrc : video.dataset.src;
     }
     if (playPending || !video.paused) return;
     const currentAttempt = ++attemptId;
@@ -105,6 +110,11 @@
     }, { threshold: 0.01 }).observe(media);
   }
   // Give the high-priority poster a paint before downloading the decorative video.
+  const beginVideoAfterLoad = () => {
+    window.setTimeout(() => { pageReady = true; sync(); }, 4000);
+  };
+  if (document.readyState === 'complete') beginVideoAfterLoad();
+  else window.addEventListener('load', beginVideoAfterLoad, { once: true });
   const revealVideo = () => requestAnimationFrame(() => requestAnimationFrame(() => {
     posterReady = true;
     sync();
