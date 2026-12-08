@@ -104,3 +104,194 @@
   html { scroll-behavior: auto; }
   .hero-cinema-video { transition: none; }
 }
+
+/* Compact homepage banner keeps the existing quote form visible on entry. */
+.hero.hero-cinema.hero-quote-first {
+  --carrier-banner-height: clamp(218px, 20vw, 300px);
+  display: block;
+  min-height: 0;
+  padding-top: var(--carrier-banner-height);
+}
+.hero-quote-first .hero-cinema-media {
+  inset: 0 0 auto;
+  height: var(--carrier-banner-height);
+}
+.hero.hero-cinema.hero-quote-first::after {
+  inset: 0 0 auto;
+  height: var(--carrier-banner-height);
+  background: linear-gradient(0deg, #07131f 0%, transparent 28%);
+}
+.hero-quote-first .hero-copy {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 11px 16px 15px;
+  text-align: center;
+}
+.hero-quote-first h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(23px, 4vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.hero-quote-first .hero-route-line {
+  margin: 5px 0 0;
+  color: #dce8f7;
+  font-size: clamp(13px, 2vw, 16px);
+  line-height: 1.35;
+}
+.hero-quote-first .hero-motion-control {
+  top: calc(var(--carrier-banner-height) - 56px);
+  right: 12px;
+  bottom: auto;
+}
+.hero-quote-first + .hero-booking { padding-top: 12px; }
+@media (max-width: 780px) {
+  .hero.hero-cinema.hero-quote-first { --carrier-banner-height: clamp(140px, 43vw, 220px); }
+  .hero-quote-first .hero-motion-control { top: 9px; }
+}
+
+/* Replaces the old glowing/dancing phone, on the homepage only. */
+.quote-landing .site-header .quote-header-call {
+  background: #132c46;
+  border: 1px solid #19405d;
+  border-radius: 9px;
+  box-shadow: 0 3px 8px #132c4626;
+  color: #fff;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  width: auto;
+  padding: 8px 12px;
+  font-size: clamp(13px, 1.5vw, 18px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .015em;
+  animation: none;
+  transition: background-color .18s ease;
+}
+.quote-landing .site-header .quote-header-call::before,
+.quote-landing .site-header .quote-header-call::after { content: none; animation: none; }
+.quote-landing .site-header .quote-header-call:hover { background: #1c465c; }
+.quote-landing .site-header .quote-header-call:focus-visible { outline: 2px solid #217b83; outline-offset: 3px; }
+.quote-header-call-icon { color: #a9e9df; flex: 0 0 auto; }
+/* Quiet finishes: no extra image requests, legible phone and form controls. */
+.quote-landing .site-header .quote-header-call {
+  background: repeating-linear-gradient(135deg, #ffffff00 0 5px, #233e5410 5px 6px), #f4f7f9;
+  border-color: #b6c4cf;
+  box-shadow: inset 0 1px #fff, 0 2px 4px #132c4614;
+  color: #142c42;
+  padding-inline: clamp(8px, 1.25vw, 15px);
+}
+.quote-landing .site-header .quote-header-call:hover { background: #e5eef1; }
+.quote-header-call-icon { color: #226a70; }
+.hero-quote-first + .hero-booking {
+  background-color: #e5edf1;
+  background-image: radial-gradient(circle, #244e6d23 .75px, transparent .9px),
+    linear-gradient(160deg, #f2f6f8, #e4ecef);
+  background-size: 12px 12px, 100% 100%;
+}
+.hero-quote-first + .hero-booking .quote-panel {
+  border-color: #b7c7d1;
+  border-top-color: #26475c;
+  background-color: #fff;
+  box-shadow: 0 8px 22px #17344914;
+}
+.hero-quote-first + .hero-booking .panel-heading .eyebrow { color: #226a70; }
+.hero-quote-first .hero-motion-control {
+  color: #fff;
+  background: transparent;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 0;
+  filter: drop-shadow(0 1px 2px #000) drop-shadow(0 1px 3px #000);
+}
+.hero-quote-first .hero-motion-control:hover { background: transparent; }
+.hero-quote-first .hero-motion-control::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 14px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(12% 0, 100% 50%, 12% 100%);
+}
+.hero-quote-first.is-motion-running .hero-motion-control::before {
+  clip-path: polygon(0 0, 34% 0, 34% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0);
+}
+
+/* The full phone number stays visible while each digit briefly comes forward. */
+.quote-landing .site-header .quote-header-call { font-size: clamp(15px, 1.65vw, 20px); }
+.quote-phone-number { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.quote-phone-digit, .quote-phone-separator { display: inline-block; }
+.quote-phone-digit { transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .quote-phone-digit {
+    animation: quote-digit-pop 350ms ease-in-out calc(420ms + var(--digit) * 390ms) 1 both;
+  }
+}
+@keyframes quote-digit-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.62); }
+}
+@media (max-width: 340px) {
+  .hero.hero-cinema.hero-quote-first { --carrier-banner-height: 112px; }
+  .hero-quote-first .hero-copy { padding-bottom: 10px; }
+}
+.quote-landing .site-header .quote-header-call {
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 800;
+  letter-spacing: .035em;
+  padding-inline: clamp(10px, 1.4vw, 18px);
+}
+.quote-phone-number { column-gap: .025em; }
+@media (max-width: 340px) {
+  .quote-landing .site-header .quote-header-call { font-size: 18px; gap: 6px; }
+  .quote-header-call-icon { width: 16px; height: 16px; }
+}
+
+/* Homepage wordmark: readable ink with a restrained brushed-gold rule. */
+.quote-landing .site-header .brand > span:last-child { min-width: 0; }
+.quote-landing .site-header .brand strong {
+  display: inline-block;
+  max-width: none;
+  padding-bottom: 5px;
+  position: relative;
+  white-space: normal;
+  color: #122a3d;
+  font-size: clamp(17px, 1.65vw, 23px);
+  font-weight: 850;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+.quote-landing .site-header .brand strong::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #a56e17 0%, #d3a449 46%, #edce7d 77%, #d9ad4d 100%);
+}
+@media (max-width: 560px) {
+  .quote-landing .site-header .brand strong { font-size: clamp(14px, 3.72vw, 17px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quote-landing .site-header .brand strong::after {
+    background-image:
+      linear-gradient(100deg, transparent 18%, #fff0bc99 43%, #fff5d9 52%, transparent 82%),
+      linear-gradient(90deg, #a56e17 0%, #d3a449 46%, #edce7d 77%, #d9ad4d 100%);
+    background-size: 48% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    background-position: -110% 50%, 0 50%;
+    animation: brand-gold-wave 1.2s ease-in-out .3s 2 both;
+  }
+}
+@keyframes brand-gold-wave {
+  from { background-position: -110% 50%, 0 50%; }
+  to { background-position: 210% 50%, 0 50%; }
+}
