@@ -17,7 +17,7 @@
     <link rel="canonical" href="https://atozcarcarriers.com/routes/bhubaneswar-to-guwahati.html">
     <link rel="stylesheet" href="../styles.css?v=20260802a">
       <link rel="stylesheet" href="../quote-journey.css?v=20260908a">
-    <link rel="stylesheet" href="../route-quote-first.css?v=20261208b">
+    <link rel="stylesheet" href="../route-quote-first.css?v=20261208video1">
     <link rel="stylesheet" href="../hero-premium.css?v=20261208-quote14">
   </head>
   <body class="quote-landing interstate-shared-header">
@@ -75,11 +75,13 @@
         </div>
       </section>
       <section class="section route-overview" aria-label="Route overview and estimated delivery">
-        <div class="district-hero-copy">
-
-          <p>North-east long-haul relocation and vehicle shifting enquiries. Get route-specific support for pickup, carrier loading, transit insurance guidance, status updates and delivery handover.</p>
-          <div class="hero-actions"><a class="button primary" href="#route-quote">Get Instant Quote</a><a class="button secondary" href="tel:+919338888550">Call Now</a><a class="button secondary" href="https://wa.me/919338888550?text=Hello%20A%20TO%20Z%20Car%20Carriers%2C%20I%20need%20Bhubaneswar%20to%20Guwahati%20car%20transport%20quotation." target="_blank" rel="noopener">WhatsApp Now</a></div>
-        </div>
+        <figure class="route-loading-video" aria-labelledby="route-loading-title">
+          <h2 id="route-loading-title">See how we load a car</h2>
+          <video controls playsinline preload="none" width="720" height="1280" data-poster="../assets/interstate-car-loading.webp" id="routeLoadingVideo" aria-label="A TO Z Car Carriers vehicle loading video">
+            <source src="../assets/interstate-car-loading.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </figure>
         <aside class="district-summary"><span>Estimated delivery time</span><strong>9 to 13 days</strong><p>North-east corridor. Final timing depends on route availability, pickup slot, carrier type and road conditions.</p></aside>
       </section>
       <section class="section">
@@ -107,6 +109,23 @@
     </main>
     <footer class="footer"><p>A TO Z Car Carriers</p><p><a href="tel:+919338888550">+91 9338888550</a> | <a href="mailto:manojgatibbi506.com">manojgatibbi506.com</a> | H.O. 211, Deulasahi, Tulsipur, Cuttack – 753008, Odisha, India</p><p class="footer-disclosure"><strong>Legal Business Disclosure:</strong> A TO Z Car Carriers is the specialized car transportation division/trade name of A TO Z Packers &amp; Movers, a proprietorship of Manoj Kumar Swain. All services and invoices are provided under the registered GSTIN of A TO Z Packers &amp; Movers. <strong>GSTIN: 21BBTPS3094R2ZN</strong></p>
     </footer>
+    <script>
+      (() => {
+        const video = document.getElementById('routeLoadingVideo');
+        const showPoster = () => { video.poster = video.dataset.poster; };
+        if (!('IntersectionObserver' in window)) {
+          video.addEventListener('focus', showPoster, { once: true });
+          return;
+        }
+        const watcher = new IntersectionObserver((entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          showPoster();
+          watcher.disconnect();
+        }, { rootMargin: '220px 0px' });
+        window.addEventListener('scroll', () => watcher.observe(video), { once: true, passive: true });
+        video.addEventListener('focus', showPoster, { once: true });
+      })();
+    </script>
     <script src="../config.js?v=20260724e"></script>
     <script src="../app.js?v=20260724e"></script>
   </body>
