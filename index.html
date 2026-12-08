@@ -23,8 +23,8 @@
     <link rel="preload" href="assets/car-carrier-cinematic-mobile.webp" as="image" type="image/webp" media="(max-width: 560px)">
     <link rel="preload" href="assets/car-carrier-cinematic.webp" as="image" type="image/webp" media="(min-width: 561px)">
     <link rel="stylesheet" href="styles.css?v=20260804b">
-    <link rel="stylesheet" href="hero-premium.css?v=20260908d">
-    <script src="hero-premium.js?v=20260908d" defer></script>
+    <link rel="stylesheet" href="hero-premium.css?v=20261208-perf2">
+    <script src="hero-premium.js?v=20261208-perf2" defer></script>
       <link rel="stylesheet" href="quote-journey.css?v=20260908a">
   </head>
   <body class="quote-landing">
@@ -60,7 +60,7 @@
             <source media="(max-width: 560px)" srcset="assets/car-carrier-cinematic-mobile.webp">
             <img class="hero-cinema-poster" src="assets/car-carrier-cinematic.webp" width="1660" height="948" alt="Car transporter carrying cars along a highway at sunset" fetchpriority="high" decoding="async">
           </picture>
-          <video id="heroCinemaVideo" class="hero-cinema-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/car-carrier-cinematic.mp4"></video>
+          <video id="heroCinemaVideo" class="hero-cinema-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/car-carrier-cinematic.mp4" data-mobile-src="assets/car-carrier-cinematic-mobile.mp4"></video>
           </div>
         </div>
         <button type="button" class="hero-motion-control" id="heroMotionControl" aria-controls="heroCinemaVideo" hidden>Play animation</button>

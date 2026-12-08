@@ -12,7 +12,7 @@
 .hero-cinema-frame {
   position: absolute; inset: 0;
   transform-origin: 72% 58%;
-  animation: carrier-cinematic-drift 10s cubic-bezier(.42, 0, .58, 1) -3s infinite alternate;
+  animation: carrier-cinematic-drift 6.7s cubic-bezier(.42, 0, .58, 1) -2s infinite alternate;
   animation-play-state: paused;
 }
 .hero-cinema.is-motion-running .hero-cinema-frame { animation-play-state: running; }
