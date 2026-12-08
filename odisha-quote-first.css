@@ -1,0 +1,14 @@
+/* District pages adopt the Interstate order without replacing their longer form. */
+.odisha-district-quote .district-form { border: 0; box-shadow: none; padding: 0; margin-top: 12px; }
+.odisha-district-quote .route-quote-inner > div:first-child > p { color: #42566b; margin: 0 0 8px; }
+.odisha-district-quote .route-quote-inner > div:first-child > .eyebrow { color: #226a70; }
+.odisha-district-quote .route-quote-inner > div:first-child > p:not(.eyebrow) { font-size: 14px; }
+.odisha-district-quote .district-form :is(input,select,textarea) { min-width: 0; font-size: 16px; }
+.odisha-district-quote .district-form :is(input,select) { min-height: 46px; }
+.odisha-loading-placement { background: #f7f9fa; padding-block: clamp(16px, 3vw, 30px); }
+.odisha-loading-placement .route-loading-video { max-width: 1120px; margin-inline: auto; text-align: center; }
+.odisha-loading-placement .route-loading-video video { margin-inline: auto; }
+@media (max-width: 440px) {
+  .odisha-district-quote .field-group.two { grid-template-columns: minmax(0, 1fr); }
+  .odisha-district-quote .district-form { gap: 10px; }
+}
