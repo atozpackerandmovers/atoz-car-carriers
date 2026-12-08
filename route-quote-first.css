@@ -1,0 +1,71 @@
+/* This stylesheet is loaded only on the individual Interstate route pages. */
+.route-lead {
+  background: radial-gradient(ellipse at 90% 12%, #264b64 0%, transparent 62%), #101f32;
+  color: #fff;
+}
+.route-title, .route-quote-inner { max-width: 1120px; margin-inline: auto; }
+.route-title { padding: clamp(20px, 3.4vw, 44px) clamp(16px, 4vw, 48px); }
+.route-title .eyebrow {
+  color: #edc779; margin: 0 0 8px; font-size: 11px; letter-spacing: .105em;
+}
+.route-title h1 {
+  margin: 0; color: #fff; max-width: 900px;
+  font-size: clamp(27px, 3.5vw, 48px); line-height: 1.11; letter-spacing: -.035em;
+}
+.route-quote {
+  padding: 14px clamp(12px, 4vw, 40px) 20px;
+  background: radial-gradient(circle, #244e6d20 .75px, transparent .9px), #eaf0f3;
+  background-size: 12px 12px;
+  scroll-margin-top: 16px;
+}
+.route-quote-inner {
+  padding: clamp(14px, 2.5vw, 24px);
+  color: #162b40; background: #fff;
+  border: 1px solid #c4d0d9; border-top: 3px solid #26475c; border-radius: 12px;
+  box-shadow: 0 5px 20px #17344914;
+}
+.route-quote h2 { margin: 0 0 12px; font-size: clamp(19px, 2.2vw, 26px); line-height: 1.22; }
+.route-quote .compact-form { background: transparent; border: 0; padding: 0; min-width: 0; }
+.route-quote .compact-form input { min-width: 0; min-height: 46px; font-size: 16px; }
+.route-quote .form-note, .route-quote .route-form-context { color: #42566b; line-height: 1.45; }
+.route-quote .route-form-context { margin: 12px 0 0; font-size: 13px; }
+.route-overview {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(210px, .7fr);
+  gap: clamp(14px, 4vw, 34px); align-items: start; background: #f7f9fa;
+  padding-top: clamp(18px, 3.5vw, 42px); padding-bottom: clamp(18px, 3.5vw, 42px);
+}
+.route-overview .district-hero-copy > p { margin: 0; color: #294056; }
+.route-overview .hero-actions { margin-top: 14px; }
+.route-overview .button.secondary { color: #162b40; background: #fff; border-color: #a6b7c8; }
+.route-overview .district-summary { background: #e9f0f3; color: #142c42; border-color: #beced9; backdrop-filter: none; }
+.route-overview .district-summary span { color: #285c60; }
+@media (max-width: 700px) {
+  .route-overview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .route-quote .field-group.two { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .route-quote .compact-form { gap: 10px; }
+}
+
+/* Reuse the exact homepage motion and wordmark in the Interstate family. */
+.route-header-motion-toggle { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .interstate-shared-header .route-header-motion-toggle {
+    display: inline-flex; gap: 6px; align-items: center; flex: 0 0 auto;
+    padding: 5px 8px; white-space: nowrap; font-size: 12px; color: #42566b;
+  }
+  .route-header-motion-toggle input { margin: 0; accent-color: #226a70; }
+  .route-header-motion-toggle input:focus-visible { outline: 2px solid #217b83; outline-offset: 2px; }
+  body.interstate-shared-header:not(:has(#routeHeaderMotionPaused:checked)) .quote-phone-digit,
+  body.interstate-shared-header:not(:has(#routeHeaderMotionPaused:checked)) .site-header .brand strong::after {
+    animation-play-state: running;
+  }
+}
+/* The hub had no quote-journey stylesheet. Match just its header on phones. */
+@media (max-width: 560px) {
+  .interstate-hub .site-header { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; }
+  .interstate-hub .brand { gap: 6px; }
+  .interstate-hub .brand-mark { width: 30px; height: 30px; flex-basis: 30px; }
+  .interstate-hub .site-header .quote-header-call { grid-column: auto; }
+  .interstate-hub .nav { margin: 0 -12px; padding: 0 12px 4px; }
+}
