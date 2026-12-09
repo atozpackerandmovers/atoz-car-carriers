@@ -12,3 +12,11 @@
   .odisha-district-quote .field-group.two { grid-template-columns: minmax(0, 1fr); }
   .odisha-district-quote .district-form { gap: 10px; }
 }
+
+/* Keep the existing district header pause independent of the new hero video. */
+@media (prefers-reduced-motion: no-preference) {
+  body.odisha-quote-page.interstate-shared-header:has(#routeHeaderMotionPaused:checked) .quote-phone-digit,
+  body.odisha-quote-page.interstate-shared-header:has(#routeHeaderMotionPaused:checked) .site-header .brand strong::after {
+    animation-play-state: paused;
+  }
+}
